@@ -49,7 +49,7 @@ def main():
     if written != joke:
         raise ValueError("entry.txt does not match the joke")
     print(joke)
-    print(len(joke))
+    print(f"{len(joke)} characters")
     return 0
 
 
