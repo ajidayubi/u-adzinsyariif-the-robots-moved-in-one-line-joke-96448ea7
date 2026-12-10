@@ -1,36 +1,35 @@
-"""Write one single-line joke about robots taking over everyday life.
+"""One-line joke entry: the robot takeover as a demotion at home.
 
-Prose plan: the takeover is not an invasion but a demotion at home.
-A doorbell camera, a gadget met on every delivery, learns the
-couriers' names while its owner slips to a generic label. The turn
-is that quiet change of status, told deadpan in one sentence.
+The doorbell camera meets every courier at every delivery, so it
+learns their names, while the homeowner drops to a generic label.
 """
-
 import os
-
-SETUP = "The robots never stormed in; my doorbell camera just started"
-MIDDLE = "greeting couriers by name and me as"
-PUNCHLINE = "'the other resident'."
+import sys
 
 
 def build_joke():
-    return " ".join((SETUP, MIDDLE, PUNCHLINE))
+    opening = "The robots never stormed in;"
+    middle = "my doorbell camera just started greeting couriers by name"
+    closing = "and me as 'the other resident'."
+    return " ".join([opening, middle, closing])
 
 
 def validate(joke):
+    if not isinstance(joke, str):
+        raise ValueError("joke must be text")
     if not 1 <= len(joke) <= 240:
-        raise ValueError("joke must be 1 to 240 characters")
+        raise ValueError("joke must be 1-240 chars")
     if not joke.strip():
-        raise ValueError("joke must not be only whitespace")
+        raise ValueError("joke must not be whitespace only")
     if joke != joke.strip():
         raise ValueError("joke must not have outer whitespace")
     if "\n" in joke or "\r" in joke:
-        raise ValueError("joke must be a single line")
+        raise ValueError("joke must be one line")
     if "  " in joke:
-        raise ValueError("joke must not contain double spaces")
+        raise ValueError("joke must not contain a double space")
     if "\t" in joke:
-        raise ValueError("joke must not contain tabs")
-    return joke
+        raise ValueError("joke must not contain a tab")
+    joke.encode("utf-8")
 
 
 def output_path():
@@ -40,17 +39,19 @@ def output_path():
 
 
 def main():
-    joke = validate(build_joke())
+    joke = build_joke()
+    validate(joke)
     path = output_path()
     with open(path, "w", encoding="utf-8", newline="") as handle:
         handle.write(joke)
-    with open(path, encoding="utf-8") as handle:
+    with open(path, "r", encoding="utf-8", newline="") as handle:
         written = handle.read()
     if written != joke:
-        raise RuntimeError("written entry does not match the joke")
+        raise ValueError("entry.txt does not match the joke")
     print(joke)
-    print(len(joke), "characters written to", path)
+    print(len(joke))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
